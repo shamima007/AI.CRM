@@ -1,4 +1,4 @@
-﻿namespace AI.CRM.Application.Customer.VerifyEmail
+﻿namespace AI.CRM.Application.Member.VerifyEmail
 {
-    public sealed record VerifyEmailCommand(Guid CustomerId);
+    public sealed record VerifyEmailCommand(Guid MemberId);
 }

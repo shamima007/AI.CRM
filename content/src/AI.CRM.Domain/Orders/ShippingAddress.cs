@@ -1,4 +1,4 @@
-﻿using AI.CRM.Domain.Customers.Exceptions;
+﻿using AI.CRM.Domain.Members.Exceptions;
 
 namespace AI.CRM.Domain.Orders
 {

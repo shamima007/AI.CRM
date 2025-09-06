@@ -1,16 +1,16 @@
-﻿using AI.CRM.Application.Customer.CreateCustomer;
+﻿using AI.CRM.Application.Member.CreateMember;
 using AI.CRM.Application.Shared;
 using AI.CRM.Domain;
-using AI.CRM.Domain.Customers.DomainEvents;
+using AI.CRM.Domain.Members.DomainEvents;
 using Newtonsoft.Json;
 
 namespace AI.CRM.Infrastructure.Events
 {
-    public class CustomerCreatedEventMapper : IEventMapper
+    public class MemberCreatedEventMapper : IEventMapper
     {
         private readonly IDateTimeProvider _dateTimeProvider;
 
-        public CustomerCreatedEventMapper(IDateTimeProvider dateTimeProvider)
+        public MemberCreatedEventMapper(IDateTimeProvider dateTimeProvider)
         {
             _dateTimeProvider = dateTimeProvider;
         }
@@ -20,9 +20,9 @@ namespace AI.CRM.Infrastructure.Events
             var integrationEvent = new IntegrationEvent(
                 Guid.NewGuid(),
                 _dateTimeProvider.UtcNow,
-                typeof(CustomerCreatedIntegrationEvent).FullName,
-                typeof(CustomerCreatedIntegrationEvent).Assembly.GetName().Name,
-                JsonConvert.SerializeObject(domainEvent as CustomerCreatedDomainEvent, new JsonSerializerSettings() { TypeNameHandling = TypeNameHandling.None }));
+                typeof(MemberCreatedIntegrationEvent).FullName,
+                typeof(MemberCreatedIntegrationEvent).Assembly.GetName().Name,
+                JsonConvert.SerializeObject(domainEvent as MemberCreatedDomainEvent, new JsonSerializerSettings() { TypeNameHandling = TypeNameHandling.None }));
 
             return integrationEvent;
 

@@ -1,7 +1,7 @@
-﻿using AI.CRM.Domain.Customers.Exceptions;
+﻿using AI.CRM.Domain.Members.Exceptions;
 using AI.CRM.Domain.Orders;
 
-namespace AI.CRM.Domain.Customers
+namespace AI.CRM.Domain.Members
 {
     public sealed record Age
     {
@@ -17,9 +17,9 @@ namespace AI.CRM.Domain.Customers
         {
             var age = currentDate.Year - birthDate.Year;
             if (birthDate.Date > currentDate.AddYears(-age)) age--;
-            if (age < CustomerConstants.Customer.MinAllowedAge)
+            if (age < MemberConstants.Member.MinAllowedAge)
             {
-                throw new InvalidCustomerAgeDomainException();
+                throw new InvalidMemberAgeDomainException();
             }
             return age;
         }

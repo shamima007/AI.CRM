@@ -1,33 +1,33 @@
-using AI.CRM.Application.Customer.ChangeEmail;
+using AI.CRM.Application.Member.ChangeEmail;
 using AI.CRM.Application.Exceptions;
-using AI.CRM.Domain.Customers;
+using AI.CRM.Domain.Members;
 using MassTransit;
 using Microsoft.Extensions.Logging;
 using Moq;
 
-namespace AI.CRM.Application.UnitTests.Customer.ChangeEmailTests
+namespace AI.CRM.Application.UnitTests.Member.ChangeEmailTests
 {
     public class ChangeEmailCommandHandlerTests
     {
-        private readonly Mock<ICustomerRepository> _customerRepositoryMock;
+        private readonly Mock<IMemberRepository> _MemberRepositoryMock;
         private readonly Mock<ILogger<ChangeEmailCommandHandler>> _loggerMock;
         private readonly ChangeEmailCommandHandler _handler;
 
         public ChangeEmailCommandHandlerTests()
         {
-            _customerRepositoryMock = new Mock<ICustomerRepository>();
+            _MemberRepositoryMock = new Mock<IMemberRepository>();
             _loggerMock = new Mock<ILogger<ChangeEmailCommandHandler>>();
-            _handler = new ChangeEmailCommandHandler(_customerRepositoryMock.Object, _loggerMock.Object);
+            _handler = new ChangeEmailCommandHandler(_MemberRepositoryMock.Object, _loggerMock.Object);
         }
 
         [Fact]
-        public async Task Should_Change_Email_When_Customer_Exists()
+        public async Task Should_Change_Email_When_Member_Exists()
         {
             // Arrange
             var newEmail = "new@email.com";
 
-            var customer = Domain.Customers.Customer.CreateCustomer(
-                new CustomerId(Guid.NewGuid()),
+            var Member = Domain.Members.Member.CreateMember(
+                new MemberId(Guid.NewGuid()),
                 new FullName("Mikolaj"),
                 new Age(DateTime.Now.AddYears(-30)),
                 new Email("email@email.com"),
@@ -35,35 +35,35 @@ namespace AI.CRM.Application.UnitTests.Customer.ChangeEmailTests
 
 
 
-            _customerRepositoryMock.Setup(repo => repo.GetAsync(customer.CustomerId.Value, default))
-                                   .ReturnsAsync(customer);
+            _MemberRepositoryMock.Setup(repo => repo.GetAsync(Member.MemberId.Value, default))
+                                   .ReturnsAsync(Member);
 
-            var command = new ChangeEmailCommand(customer.CustomerId.Value, newEmail);
+            var command = new ChangeEmailCommand(Member.MemberId.Value, newEmail);
             var consumeContextMock = Mock.Of<ConsumeContext<ChangeEmailCommand>>(c => c.Message == command);
 
             // Act
             await _handler.Consume(consumeContextMock);
 
             // Assert
-            Assert.Equal(newEmail, customer.Email.Value);
-            _customerRepositoryMock.Verify(repo => repo.GetAsync(It.IsAny<Guid>(), default), Times.Exactly(1));
+            Assert.Equal(newEmail, Member.Email.Value);
+            _MemberRepositoryMock.Verify(repo => repo.GetAsync(It.IsAny<Guid>(), default), Times.Exactly(1));
         }
 
         [Fact]
-        public async Task Should_Throw_CustomerNotFoundApplicationException_When_Customer_Does_Not_Exist()
+        public async Task Should_Throw_MemberNotFoundApplicationException_When_Member_Does_Not_Exist()
         {
             // Arrange
-            var customerId = Guid.NewGuid();
+            var MemberId = Guid.NewGuid();
             var newEmail = "new@example.com";
 
-            _customerRepositoryMock.Setup(repo => repo.GetAsync(customerId, default)).ReturnsAsync((AI.CRM.Domain.Customers.Customer?)null);
+            _MemberRepositoryMock.Setup(repo => repo.GetAsync(MemberId, default)).ReturnsAsync((AI.CRM.Domain.Members.Member?)null);
 
-            var command = new ChangeEmailCommand(customerId, newEmail);
+            var command = new ChangeEmailCommand(MemberId, newEmail);
             var consumeContextMock = Mock.Of<ConsumeContext<ChangeEmailCommand>>(c => c.Message == command);
 
             // Act & Assert
-            var exception = await Assert.ThrowsAsync<CustomerNotFoundApplicationException>(() => _handler.Consume(consumeContextMock));
-            _customerRepositoryMock.Verify(repo => repo.GetAsync(It.IsAny<Guid>(), default), Times.Exactly(1));
+            var exception = await Assert.ThrowsAsync<MemberNotFoundApplicationException>(() => _handler.Consume(consumeContextMock));
+            _MemberRepositoryMock.Verify(repo => repo.GetAsync(It.IsAny<Guid>(), default), Times.Exactly(1));
 
         }
     }

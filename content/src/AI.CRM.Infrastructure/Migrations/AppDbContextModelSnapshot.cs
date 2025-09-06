@@ -55,9 +55,9 @@ namespace AI.CRM.Infrastructure.Migrations
                     b.ToTable("IntegrationEvent");
                 });
 
-            modelBuilder.Entity("AI.CRM.Domain.Customers.Customer", b =>
+            modelBuilder.Entity("AI.CRM.Domain.Members.Member", b =>
                 {
-                    b.Property<Guid>("CustomerId")
+                    b.Property<Guid>("MemberId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("Age")
@@ -81,12 +81,12 @@ namespace AI.CRM.Infrastructure.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("bytea");
 
-                    b.HasKey("CustomerId");
+                    b.HasKey("MemberId");
 
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Customers");
+                    b.ToTable("Members");
                 });
 
             modelBuilder.Entity("AI.CRM.Domain.Orders.Order", b =>
@@ -94,7 +94,7 @@ namespace AI.CRM.Infrastructure.Migrations
                     b.Property<Guid>("OrderId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("CustomerId")
+                    b.Property<Guid>("MemberId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("OrderDate")
@@ -107,7 +107,7 @@ namespace AI.CRM.Infrastructure.Migrations
 
                     b.HasKey("OrderId");
 
-                    b.HasIndex("CustomerId");
+                    b.HasIndex("MemberId");
 
                     b.ToTable("Orders");
                 });
@@ -175,11 +175,11 @@ namespace AI.CRM.Infrastructure.Migrations
                     b.ToTable("DomainEvent");
                 });
 
-            modelBuilder.Entity("AI.CRM.Domain.Customers.Customer", b =>
+            modelBuilder.Entity("AI.CRM.Domain.Members.Member", b =>
                 {
-                    b.OwnsOne("AI.CRM.Domain.Customers.Address", "Address", b1 =>
+                    b.OwnsOne("AI.CRM.Domain.Members.Address", "Address", b1 =>
                         {
-                            b1.Property<Guid>("CustomerId")
+                            b1.Property<Guid>("MemberId")
                                 .HasColumnType("uuid");
 
                             b1.Property<string>("Country")
@@ -207,12 +207,12 @@ namespace AI.CRM.Infrastructure.Migrations
                                 .HasMaxLength(255)
                                 .HasColumnType("character varying(255)");
 
-                            b1.HasKey("CustomerId");
+                            b1.HasKey("MemberId");
 
-                            b1.ToTable("Customers");
+                            b1.ToTable("Members");
 
                             b1.WithOwner()
-                                .HasForeignKey("CustomerId");
+                                .HasForeignKey("MemberId");
                         });
 
                     b.Navigation("Address")
@@ -221,9 +221,9 @@ namespace AI.CRM.Infrastructure.Migrations
 
             modelBuilder.Entity("AI.CRM.Domain.Orders.Order", b =>
                 {
-                    b.HasOne("AI.CRM.Domain.Customers.Customer", null)
+                    b.HasOne("AI.CRM.Domain.Members.Member", null)
                         .WithMany()
-                        .HasForeignKey("CustomerId")
+                        .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

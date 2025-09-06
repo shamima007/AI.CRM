@@ -1,6 +1,6 @@
-﻿using AI.CRM.Application.Customer.CreateCustomer;
-using AI.CRM.Domain.Customers;
-using AI.CRM.Infrastructure.Persistance.Configuration.Domain.Customers;
+﻿using AI.CRM.Application.Member.CreateMember;
+using AI.CRM.Domain.Members;
+using AI.CRM.Infrastructure.Persistance.Configuration.Domain.Members;
 using AI.CRM.Infrastructure.Persistance.MsSql;
 using MassTransit;
 using MassTransit.Testing;
@@ -9,23 +9,23 @@ using Microsoft.Extensions.DependencyInjection;
 using Moq;
 
 
-namespace AI.CRM.Application.UnitTests.Customer.CreateCustomerTests
+namespace AI.CRM.Application.UnitTests.Member.CreateMemberTests
 {
-    public class CreateCustomerTests
+    public class CreateMemberTests
     {
 
         [Fact]
-        public async Task Should_Create_Customer()
+        public async Task Should_Create_Member()
         {
-            var mockCustomerRepository = new Mock<ICustomerRepository>();
+            var mockMemberRepository = new Mock<IMemberRepository>();
             await using var provider = new ServiceCollection()
             .AddMassTransitTestHarness(x =>
             {
-                x.AddConsumer<CreateCustomerCommandHandler>();
+                x.AddConsumer<CreateMemberCommandHandler>();
 
             })
-            .AddScoped<ICustomerRepository, CustomerRepository>()
-            .AddScoped(_ => mockCustomerRepository.Object)
+            .AddScoped<IMemberRepository, MemberRepository>()
+            .AddScoped(_ => mockMemberRepository.Object)
             //.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("TestDatabase"))
             .BuildServiceProvider(true);
 
@@ -33,16 +33,16 @@ namespace AI.CRM.Application.UnitTests.Customer.CreateCustomerTests
 
             await harness.Start();
             var email = "me@somewhere.com";
-            var command = new CreateCustomerCommand("Mikoalj Jankowski", DateTime.Now.AddYears(-30), email, "Fifth Avenue", "10A", "1", "PL", "01-864");
+            var command = new CreateMemberCommand("Mikoalj Jankowski", DateTime.Now.AddYears(-30), email, "Fifth Avenue", "10A", "1", "PL", "01-864");
 
 
-            var client = harness.GetRequestClient<CreateCustomerCommand>();
-            var response = client.GetResponse<CreateCustomerCommandResponse>(command);
+            var client = harness.GetRequestClient<CreateMemberCommand>();
+            var response = client.GetResponse<CreateMemberCommandResponse>(command);
 
             Assert.NotEqual(Guid.Empty, response.Result.Message.Id);
-            Assert.True(await harness.Sent.Any<CreateCustomerCommandResponse>());
-            Assert.True(await harness.Consumed.Any<CreateCustomerCommand>());
-            mockCustomerRepository.Verify(repo => repo.AddAsync(It.IsAny<Domain.Customers.Customer>(), It.IsAny<CancellationToken>()), Times.Exactly(1));
+            Assert.True(await harness.Sent.Any<CreateMemberCommandResponse>());
+            Assert.True(await harness.Consumed.Any<CreateMemberCommand>());
+            mockMemberRepository.Verify(repo => repo.AddAsync(It.IsAny<Domain.Members.Member>(), It.IsAny<CancellationToken>()), Times.Exactly(1));
 
         }
     }

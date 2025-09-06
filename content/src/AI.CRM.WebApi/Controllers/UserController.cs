@@ -1,6 +1,6 @@
 using AI.CRM.Application.Authentication.LoginUser;
 using AI.CRM.Application.Authentication.RefreshUserToken;
-using AI.CRM.Application.Authentication.ReLoginCustomer;
+using AI.CRM.Application.Authentication.ReLoginMember;
 using MassTransit.Mediator;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

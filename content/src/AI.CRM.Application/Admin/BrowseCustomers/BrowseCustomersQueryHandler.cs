@@ -1,20 +1,20 @@
 ﻿using AI.CRM.Application.Shared;
 using MassTransit;
 
-namespace AI.CRM.Application.Order.BrowseCustomers
+namespace AI.CRM.Application.Order.BrowseMembers
 {
-    public class BrowseCustomersQueryHandler : IConsumer<BrowseCustomersQuery>
+    public class BrowseMembersQueryHandler : IConsumer<BrowseMembersQuery>
     {
         private readonly IAdminReadService _adminReadService;
 
-        public BrowseCustomersQueryHandler(IAdminReadService adminReadService)
+        public BrowseMembersQueryHandler(IAdminReadService adminReadService)
         {
             _adminReadService = adminReadService;
         }
 
-        public async Task Consume(ConsumeContext<BrowseCustomersQuery> query)
+        public async Task Consume(ConsumeContext<BrowseMembersQuery> query)
         {
-            var orders = await _adminReadService.BrowseCustomers(
+            var orders = await _adminReadService.BrowseMembers(
                 query.Message.PaginationParameters,
                 query.CancellationToken);
 

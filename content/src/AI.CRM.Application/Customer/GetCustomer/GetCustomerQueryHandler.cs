@@ -1,19 +1,19 @@
-﻿using AI.CRM.Application.Customer.Shared;
+﻿using AI.CRM.Application.Member.Shared;
 using AI.CRM.Application.Exceptions;
 using AI.CRM.Application.Shared;
 using MassTransit;
 
-namespace AI.CRM.Application.Customer.GetCustomer
+namespace AI.CRM.Application.Member.GetMember
 {
-    public sealed class GetCustomerQueryHandler : IConsumer<GetCustomerQuery>
+    public sealed class GetMemberQueryHandler : IConsumer<GetMemberQuery>
     {
         private readonly ICacheService _cacheService;
-        private readonly ICustomerReadService _customerReadService;
+        private readonly IMemberReadService _MemberReadService;
 
-        public GetCustomerQueryHandler(ICacheService cacheService, ICustomerReadService customerReadService)
+        public GetMemberQueryHandler(ICacheService cacheService, IMemberReadService MemberReadService)
         {
             _cacheService = cacheService;
-            _customerReadService = customerReadService;
+            _MemberReadService = MemberReadService;
         }
         /// <summary>
         /// This handler demonstrates the usage of the Cache Aside Pattern.
@@ -22,21 +22,21 @@ namespace AI.CRM.Application.Customer.GetCustomer
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        /// <exception cref="CustomerNotFoundApplicationException"></exception>
-        public async Task Consume(ConsumeContext<GetCustomerQuery> query)
+        /// <exception cref="MemberNotFoundApplicationException"></exception>
+        public async Task Consume(ConsumeContext<GetMemberQuery> query)
         {
-            var cachedCustomerDto = await _cacheService.GetAsync<CustomerDto>(CacheKeyBuilder.GetCustomerKey(query.Message.CustomerId), query.CancellationToken);
-            if (cachedCustomerDto is { })
+            var cachedMemberDto = await _cacheService.GetAsync<MemberDto>(CacheKeyBuilder.GetMemberKey(query.Message.MemberId), query.CancellationToken);
+            if (cachedMemberDto is { })
             {
-                await query.RespondAsync(cachedCustomerDto);
+                await query.RespondAsync(cachedMemberDto);
                 return;
             }
 
-            var customerId = query.Message.CustomerId;
-            var customerDto = await _customerReadService.GetCustomerById(customerId, query.CancellationToken);
+            var MemberId = query.Message.MemberId;
+            var MemberDto = await _MemberReadService.GetMemberById(MemberId, query.CancellationToken);
 
-            await _cacheService.SetAsync(CacheKeyBuilder.GetCustomerKey(customerId), customerDto);
-            await query.RespondAsync(customerDto);
+            await _cacheService.SetAsync(CacheKeyBuilder.GetMemberKey(MemberId), MemberDto);
+            await query.RespondAsync(MemberDto);
         }
     }
 }

@@ -1,13 +1,13 @@
-﻿using AI.CRM.Domain.Customers.DomainEvents;
+﻿using AI.CRM.Domain.Members.DomainEvents;
 using MassTransit;
 
-namespace AI.CRM.Application.Customer.VerifyEmail.DomainEventHandlers
+namespace AI.CRM.Application.Member.VerifyEmail.DomainEventHandlers
 {
-    public class CustomerEmailVerifiedChangedDomainEventHandler : IConsumer<CustomerEmailVerifiedDomainEvent>
+    public class MemberEmailVerifiedChangedDomainEventHandler : IConsumer<MemberEmailVerifiedDomainEvent>
     {
-        public Task Consume(ConsumeContext<CustomerEmailVerifiedDomainEvent> context)
+        public Task Consume(ConsumeContext<MemberEmailVerifiedDomainEvent> context)
         {
-            //Here, you could send an email to the customer informing them about the successful verification process.
+            //Here, you could send an email to the Member informing them about the successful verification process.
 
             // You could also include other logic here that should be part 
             // of the eventual consistency pattern.

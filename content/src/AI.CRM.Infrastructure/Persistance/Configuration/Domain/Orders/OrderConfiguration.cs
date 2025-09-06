@@ -1,4 +1,4 @@
-﻿using AI.CRM.Domain.Customers;
+﻿using AI.CRM.Domain.Members;
 using AI.CRM.Domain.Orders;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -21,7 +21,7 @@ namespace AI.CRM.Infrastructure.Persistance.Configuration.Domain.Orders
                 price.Property(x => x.Amount).HasPrecision(18, 2);
                 price.Property(x => x.Type).HasConversion<string>().HasMaxLength(128);
             });
-            builder.HasOne<Customer>().WithMany().HasForeignKey(x => x.CustomerId);
+            builder.HasOne<Member>().WithMany().HasForeignKey(x => x.MemberId);
             builder.HasMany(x => x.OrderItems).WithOne().HasForeignKey(x => x.OrderId);
             builder.OwnsOne(x => x.ShippingAddress, shippingAddresBuilder =>
             {

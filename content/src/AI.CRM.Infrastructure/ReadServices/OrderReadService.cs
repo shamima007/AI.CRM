@@ -42,7 +42,7 @@ namespace AI.CRM.Infrastructure.ReadServices
             return order.ToDto();
         }
 
-        public async Task<BrowseOrdersDto> BrowseOrders(Guid customerId, PaginationParameters paginationParameters, CancellationToken cancellationToken)
+        public async Task<BrowseOrdersDto> BrowseOrders(Guid MemberId, PaginationParameters paginationParameters, CancellationToken cancellationToken)
         {
 
             var query = _dbContext.Orders.AsQueryable();
@@ -57,7 +57,7 @@ namespace AI.CRM.Infrastructure.ReadServices
             var orderDtos = await query
                 .AsNoTracking()
                 .TagWithCallSite()
-                .Where(o => (Guid)o.CustomerId == customerId)
+                .Where(o => (Guid)o.MemberId == MemberId)
                 .Skip((paginationParameters.PageNumber - 1) * paginationParameters.PageSize)
                 .Take(paginationParameters.PageSize)
                 .GroupBy(_ => 1)

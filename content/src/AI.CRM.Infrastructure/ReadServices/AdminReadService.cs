@@ -1,4 +1,4 @@
-﻿using AI.CRM.Application.Order.BrowseCustomers;
+﻿using AI.CRM.Application.Order.BrowseMembers;
 using AI.CRM.Application.Shared;
 using AI.CRM.Infrastructure.Persistance.MsSql;
 using Microsoft.EntityFrameworkCore;
@@ -15,29 +15,29 @@ namespace AI.CRM.Infrastructure
             _dbContext = dbContext;
         }
 
-        public async Task<BrowseCustomersDto> BrowseCustomers(PaginationParameters paginationParameters, CancellationToken cancellationToken)
+        public async Task<BrowseMembersDto> BrowseMembers(PaginationParameters paginationParameters, CancellationToken cancellationToken)
         {
 
-            var query = _dbContext.Customers.AsQueryable();
+            var query = _dbContext.Members.AsQueryable();
 
             var totalCount = await query.CountAsync();
 
             if (string.IsNullOrWhiteSpace(paginationParameters.OrderColumn))
-                query.OrderBy(x => x.CustomerId);
+                query.OrderBy(x => x.MemberId);
 
-            var customerDtos = await query
+            var MemberDtos = await query
                 .AsNoTracking()
                 .TagWithCallSite()
                 .Skip((paginationParameters.PageNumber - 1) * paginationParameters.PageSize)
                 .Take(paginationParameters.PageSize)
-                .Select(customer => new BrowseCustomerDto(
-                         customer.CustomerId.Value,
-                         customer.FullName)
+                .Select(Member => new BrowseMemberDto(
+                         Member.MemberId.Value,
+                         Member.FullName)
                 ).ToListAsync();
 
 
 
-            return new BrowseCustomersDto(customerDtos, totalCount);
+            return new BrowseMembersDto(MemberDtos, totalCount);
         }
 
     }

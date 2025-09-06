@@ -2,7 +2,7 @@
 using AI.CRM.Application.Shared;
 using MassTransit;
 
-namespace AI.CRM.Application.Authentication.ReLoginCustomer
+namespace AI.CRM.Application.Authentication.ReLoginMember
 {
     public sealed class RefreshUserTokenCommandHandler : IConsumer<RefreshUserTokenCommand>
     {

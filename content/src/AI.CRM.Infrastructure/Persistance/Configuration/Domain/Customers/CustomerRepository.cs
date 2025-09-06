@@ -1,34 +1,34 @@
-﻿using AI.CRM.Domain.Customers;
+﻿using AI.CRM.Domain.Members;
 using AI.CRM.Infrastructure.Exceptions;
 using AI.CRM.Infrastructure.Persistance.MsSql;
 using Microsoft.EntityFrameworkCore;
 
-namespace AI.CRM.Infrastructure.Persistance.Configuration.Domain.Customers
+namespace AI.CRM.Infrastructure.Persistance.Configuration.Domain.Members
 {
-    public class CustomerRepository : ICustomerRepository
+    public class MemberRepository : IMemberRepository
     {
         private readonly AppDbContext _appDbContext;
 
-        public CustomerRepository(AppDbContext appDbContext)
+        public MemberRepository(AppDbContext appDbContext)
         {
             _appDbContext = appDbContext;
         }
-        public async Task AddAsync(Customer customer, CancellationToken cancellationToken = default)
-            => await _appDbContext.AddAsync(customer, cancellationToken);
+        public async Task AddAsync(Member Member, CancellationToken cancellationToken = default)
+            => await _appDbContext.AddAsync(Member, cancellationToken);
 
-        public async Task<Customer?> GetAsync(Guid customerId, CancellationToken cancellationToken = default)
+        public async Task<Member?> GetAsync(Guid MemberId, CancellationToken cancellationToken = default)
         {
-            var customer = await _appDbContext
-            .Customers
-            .Where(x => ((Guid)x.CustomerId) == customerId)
+            var Member = await _appDbContext
+            .Members
+            .Where(x => ((Guid)x.MemberId) == MemberId)
             .SingleOrDefaultAsync(cancellationToken);
 
-            if (customer is null)
+            if (Member is null)
             {
-                throw new NotFoundException(customerId);
+                throw new NotFoundException(MemberId);
             }
 
-            return customer;
+            return Member;
         }
     }
 }

@@ -1,12 +1,12 @@
 ﻿using FluentValidation;
 
-namespace AI.CRM.Application.Customer.GetCustomer
+namespace AI.CRM.Application.Member.GetMember
 {
-    public class GetCustomerQueryValidator : AbstractValidator<GetCustomerQuery>, IValidator
+    public class GetMemberQueryValidator : AbstractValidator<GetMemberQuery>, IValidator
     {
-        public GetCustomerQueryValidator()
+        public GetMemberQueryValidator()
         {
-            RuleFor(x => x.CustomerId).NotEmpty();
+            RuleFor(x => x.MemberId).NotEmpty();
         }
     }
 }

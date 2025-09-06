@@ -1,37 +1,37 @@
-﻿using AI.CRM.Domain.Customers;
+﻿using AI.CRM.Domain.Members;
 using MassTransit;
 using Microsoft.Extensions.Logging;
 
-namespace AI.CRM.Application.Customer.CreateCustomer;
+namespace AI.CRM.Application.Member.CreateMember;
 
-public sealed class CreateCustomerCommandHandler : IConsumer<CreateCustomerCommand>
+public sealed class CreateMemberCommandHandler : IConsumer<CreateMemberCommand>
 {
-    private readonly ICustomerRepository _customerRespository;
-    private readonly ILogger<CreateCustomerCommandHandler> _logger;
+    private readonly IMemberRepository _MemberRespository;
+    private readonly ILogger<CreateMemberCommandHandler> _logger;
 
-    public CreateCustomerCommandHandler(ICustomerRepository customerRespository, ILogger<CreateCustomerCommandHandler> logger)
+    public CreateMemberCommandHandler(IMemberRepository MemberRespository, ILogger<CreateMemberCommandHandler> logger)
     {
-        _customerRespository = customerRespository;
+        _MemberRespository = MemberRespository;
         _logger = logger;
     }
 
 
-    public async Task Consume(ConsumeContext<CreateCustomerCommand> command)
+    public async Task Consume(ConsumeContext<CreateMemberCommand> command)
     {
         var (fullName, birthDate, email, street, houseNumber, flatNumber, country, postalCode) = command.Message;
 
-        var customer = Domain.Customers.Customer.CreateCustomer(
-            new CustomerId(Guid.NewGuid()),
+        var Member = Domain.Members.Member.CreateMember(
+            new MemberId(Guid.NewGuid()),
             new FullName(fullName),
             new Age(birthDate),
             new Email(email),
             new Address(street, houseNumber, flatNumber, country, postalCode));
 
-        await _customerRespository.AddAsync(customer, command.CancellationToken);
+        await _MemberRespository.AddAsync(Member, command.CancellationToken);
 
-        await command.RespondAsync<CreateCustomerCommandResponse>(new CreateCustomerCommandResponse(customer.CustomerId.Value));
+        await command.RespondAsync<CreateMemberCommandResponse>(new CreateMemberCommandResponse(Member.MemberId.Value));
 
-        _logger.LogInformation("Created a customer: {FullName}, {Email}", command.Message.FullName, command.Message.Email);
+        _logger.LogInformation("Created a Member: {FullName}, {Email}", command.Message.FullName, command.Message.Email);
     }
 
 }

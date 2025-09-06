@@ -1,8 +1,8 @@
 ﻿namespace AI.CRM.Domain.Orders
 {
-    public class CustomerConstants
+    public class MemberConstants
     {
-        public class Customer
+        public class Member
         {
             public const int PostalCodeMaxLength = 6;
             public const int StreetMaxLength = 255;

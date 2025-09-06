@@ -1,18 +1,18 @@
 ﻿using AI.CRM.Application.Exceptions;
-using AI.CRM.Domain.Customers;
+using AI.CRM.Domain.Members;
 using MassTransit;
 using Microsoft.Extensions.Logging;
 
-namespace AI.CRM.Application.Customer.ChangeEmail;
+namespace AI.CRM.Application.Member.ChangeEmail;
 
 public sealed class ChangeEmailCommandHandler : IConsumer<ChangeEmailCommand>
 {
-    private readonly ICustomerRepository _customerRespository;
+    private readonly IMemberRepository _MemberRespository;
     private readonly ILogger<ChangeEmailCommandHandler> _logger;
 
-    public ChangeEmailCommandHandler(ICustomerRepository customerRespository, ILogger<ChangeEmailCommandHandler> logger)
+    public ChangeEmailCommandHandler(IMemberRepository MemberRespository, ILogger<ChangeEmailCommandHandler> logger)
     {
-        _customerRespository = customerRespository;
+        _MemberRespository = MemberRespository;
         _logger = logger;
     }
 
@@ -20,16 +20,16 @@ public sealed class ChangeEmailCommandHandler : IConsumer<ChangeEmailCommand>
     public async Task Consume(ConsumeContext<ChangeEmailCommand> command)
     {
         var (oldEmail, newEmail) = command.Message;
-        var customer = await _customerRespository.GetAsync(command.Message.CustomerId, command.CancellationToken);
+        var Member = await _MemberRespository.GetAsync(command.Message.MemberId, command.CancellationToken);
 
-        if (customer == null)
+        if (Member == null)
         {
-            throw new CustomerNotFoundApplicationException(command.Message.CustomerId);
+            throw new MemberNotFoundApplicationException(command.Message.MemberId);
         }
 
-        customer.ChangeEmail(new Email(newEmail));
+        Member.ChangeEmail(new Email(newEmail));
 
-        _logger.LogInformation("Email address for customer '{oldEmail}' changed to '{newEmail}'.", oldEmail, newEmail);
+        _logger.LogInformation("Email address for Member '{oldEmail}' changed to '{newEmail}'.", oldEmail, newEmail);
 
     }
 

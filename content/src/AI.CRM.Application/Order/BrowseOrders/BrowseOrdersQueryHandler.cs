@@ -14,7 +14,7 @@ namespace AI.CRM.Application.Order.BrowseOrders
         public async Task Consume(ConsumeContext<BrowseOrdersQuery> query)
         {
             var orders = await _ordersReadService.BrowseOrders(
-                query.Message.CustomerId,
+                query.Message.MemberId,
                 query.Message.PaginationParameters,
                 query.CancellationToken);
 

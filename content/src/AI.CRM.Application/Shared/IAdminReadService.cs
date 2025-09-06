@@ -1,9 +1,9 @@
-﻿using AI.CRM.Application.Order.BrowseCustomers;
+﻿using AI.CRM.Application.Order.BrowseMembers;
 
 namespace AI.CRM.Application.Shared
 {
     public interface IAdminReadService
     {
-        Task<BrowseCustomersDto> BrowseCustomers(PaginationParameters paginationParameters, CancellationToken cancellationToken);
+        Task<BrowseMembersDto> BrowseMembers(PaginationParameters paginationParameters, CancellationToken cancellationToken);
     }
 }

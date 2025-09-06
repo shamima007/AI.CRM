@@ -1,40 +1,40 @@
 ﻿using AI.CRM.Application.Exceptions;
-using AI.CRM.Domain.Customers;
+using AI.CRM.Domain.Members;
 using MassTransit;
 using Microsoft.Extensions.Logging;
 
-namespace AI.CRM.Application.Customer.VerifyEmail;
+namespace AI.CRM.Application.Member.VerifyEmail;
 
 public sealed class VerifyEmailCommandHandler : IConsumer<VerifyEmailCommand>
 {
-    private readonly ICustomerRepository _customerRespository;
+    private readonly IMemberRepository _MemberRespository;
     private readonly ILogger<VerifyEmailCommandHandler> _logger;
 
-    public VerifyEmailCommandHandler(ICustomerRepository customerRespository, ILogger<VerifyEmailCommandHandler> logger)
+    public VerifyEmailCommandHandler(IMemberRepository MemberRespository, ILogger<VerifyEmailCommandHandler> logger)
     {
-        _customerRespository = customerRespository;
+        _MemberRespository = MemberRespository;
         _logger = logger;
     }
 
 
     public async Task Consume(ConsumeContext<VerifyEmailCommand> command)
     {
-        var customerId = command.Message.CustomerId;
-        var customer = await _customerRespository.GetAsync(customerId, command.CancellationToken);
+        var MemberId = command.Message.MemberId;
+        var Member = await _MemberRespository.GetAsync(MemberId, command.CancellationToken);
 
-        if (customer == null)
+        if (Member == null)
         {
-            throw new CustomerNotFoundApplicationException(customerId);
+            throw new MemberNotFoundApplicationException(MemberId);
         }
 
-        if (customer.IsEmailVerified)
+        if (Member.IsEmailVerified)
         {
-            throw new EmailAlreadyVerifiedApplicationException(customer.Email.Value);
+            throw new EmailAlreadyVerifiedApplicationException(Member.Email.Value);
         }
 
-        customer.VerifyEmailAddress();
+        Member.VerifyEmailAddress();
 
-        _logger.LogInformation("Email address for customer '{email}' has been verified", customerId);
+        _logger.LogInformation("Email address for Member '{email}' has been verified", MemberId);
 
     }
 

@@ -1,19 +1,19 @@
 @apiUrl = https://localhost:7118/api
-@customerId = ''
+@MemberId = ''
 @orderId = ''
-@customerEmail = mikjan9@email.com
+@MemberEmail = mikjan9@email.com
 @token = ''
 
-### Create a customer
-# @name createCustomerEndpoint
-POST {{apiUrl}}/customers
+### Create a Member
+# @name createMemberEndpoint
+POST {{apiUrl}}/Members
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
   "fullName": "Mikolaj Jankowski",
   "birthDate": "1990-01-01",
-  "email": "{{customerEmail}}",
+  "email": "{{MemberEmail}}",
   "street": "Wall Street",
   "houseNumber": "10A",
   "flatNumber": "1",
@@ -21,7 +21,7 @@ Authorization: Bearer {{token}}
   "postalCode": "69-100"
 }
 ###
-@customerId = {{createUserEndpoint.response.body.id}}
+@MemberId = {{createUserEndpoint.response.body.id}}
 
 ### Create an order
 # @name createOrderEndpoint
@@ -32,7 +32,7 @@ Authorization: Bearer {{token}}
 {
   "street": "Fifth Avenue",
   "postalCode": "10037",
-  "customerId": "{{customerId}}",
+  "MemberId": "{{MemberId}}",
   "products": [
     {
       "productId": 1,
@@ -53,8 +53,8 @@ Authorization: Bearer {{token}}
 ###
 @orderId = {{createOrderEndpoint.response.body.orderId}}
 
-### Get customer
-GET {{apiUrl}}/customers/{{customerId}}
+### Get Member
+GET {{apiUrl}}/Members/{{MemberId}}
 Content-Type: application/json; charset=utf-8
 Authorization: Bearer {{token}}
 
@@ -70,7 +70,7 @@ Content-Type: application/json; charset=utf-8
 Authorization: Bearer {{token}}
 
 {
-  "customerId": "{{customerId}}",
+  "MemberId": "{{MemberId}}",
   "paginationParameters": {
     "pageSize": 10,
     "pageNumber": 1,
@@ -79,21 +79,21 @@ Authorization: Bearer {{token}}
 }
 
 ### Change e-mail
-POST {{apiUrl}}/customers/change-email
+POST {{apiUrl}}/Members/change-email
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "oldEmail": "{{customerEmail}}",
+  "oldEmail": "{{MemberEmail}}",
   "newEmail": "somone@yourdomain.com"
 }
 
 ### Verify e-mail
-POST {{apiUrl}}/customers/verify-email
+POST {{apiUrl}}/Members/verify-email
 Content-Type: application/json
 
 {
-  "email": "{{customerEmail}}"
+  "email": "{{MemberEmail}}"
 }
 
 ### Login

@@ -1,4 +1,4 @@
-﻿using AI.CRM.Domain.Customers;
+﻿using AI.CRM.Domain.Members;
 using AI.CRM.Domain.Orders.DomainEvents;
 using AI.CRM.Domain.Orders.Exceptions;
 using AI.CRM.Domain.Orders.Policies;
@@ -9,7 +9,7 @@ namespace AI.CRM.Domain.Orders
     {
         public OrderId OrderId { get; private set; }
         public ShippingAddress ShippingAddress { get; private set; }
-        public CustomerId CustomerId { get; private set; }
+        public MemberId MemberId { get; private set; }
 
         public DateTime OrderDate { get; private set; }
 
@@ -24,25 +24,25 @@ namespace AI.CRM.Domain.Orders
         }
 
         public static Order Create(
-            CustomerId customerId,
+            MemberId MemberId,
             ShippingAddress shippingAddress,
             DateTime orderDate)
         {
-            return new Order(customerId, shippingAddress, orderDate);
+            return new Order(MemberId, shippingAddress, orderDate);
         }
 
 
 
-        private Order(CustomerId customerId, ShippingAddress shippingAddress, DateTime orderDate)
+        private Order(MemberId MemberId, ShippingAddress shippingAddress, DateTime orderDate)
         {
-            CustomerId = customerId;
+            MemberId = MemberId;
             OrderId = new OrderId(Guid.NewGuid());
             ShippingAddress = shippingAddress;
             OrderDate = orderDate;
 
             _orderItems = new List<OrderItem>();
 
-            AddDomainEvent(new OrderCreatedDomainEvent(this.OrderId.Value, this.CustomerId.Value));
+            AddDomainEvent(new OrderCreatedDomainEvent(this.OrderId.Value, this.MemberId.Value));
         }
         private decimal ApplyDiscount()
         {

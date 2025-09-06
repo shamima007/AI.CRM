@@ -12,10 +12,10 @@ namespace AI.CRM.Infrastructure.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Customers",
+                name: "s",
                 columns: table => new
                 {
-                    CustomerId = table.Column<Guid>(type: "uuid", nullable: false),
+                    MemberId = table.Column<Guid>(type: "uuid", nullable: false),
                     FullName = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: false),
                     Age = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     Email = table.Column<string>(type: "character varying(400)", maxLength: 400, nullable: false),
@@ -29,7 +29,7 @@ namespace AI.CRM.Infrastructure.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Customers", x => x.CustomerId);
+                    table.PrimaryKey("PK_Members", x => x.MemberId);
                 });
 
             migrationBuilder.CreateTable(
@@ -71,7 +71,7 @@ namespace AI.CRM.Infrastructure.Migrations
                     OrderId = table.Column<Guid>(type: "uuid", nullable: false),
                     ShippingAddress_Street = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     ShippingAddress_PostalCode = table.Column<string>(type: "character varying(6)", maxLength: 6, nullable: false),
-                    CustomerId = table.Column<Guid>(type: "uuid", nullable: false),
+                    MemberId = table.Column<Guid>(type: "uuid", nullable: false),
                     OrderDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     TotalAmount_Amount = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     TotalAmount_Currency = table.Column<string>(type: "character varying(3)", maxLength: 3, nullable: false),
@@ -83,10 +83,10 @@ namespace AI.CRM.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_Orders", x => x.OrderId);
                     table.ForeignKey(
-                        name: "FK_Orders_Customers_CustomerId",
-                        column: x => x.CustomerId,
-                        principalTable: "Customers",
-                        principalColumn: "CustomerId",
+                        name: "FK_Orders_Members_MemberId",
+                        column: x => x.MemberId,
+                        principalTable: "Members",
+                        principalColumn: "MemberId",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -115,8 +115,8 @@ namespace AI.CRM.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Customers_Email",
-                table: "Customers",
+                name: "IX_Members_Email",
+                table: "Members",
                 column: "Email",
                 unique: true);
 
@@ -126,9 +126,9 @@ namespace AI.CRM.Infrastructure.Migrations
                 column: "OrderId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Orders_CustomerId",
+                name: "IX_Orders_MemberId",
                 table: "Orders",
-                column: "CustomerId");
+                column: "MemberId");
         }
 
         /// <inheritdoc />
@@ -147,7 +147,7 @@ namespace AI.CRM.Infrastructure.Migrations
                 name: "Orders");
 
             migrationBuilder.DropTable(
-                name: "Customers");
+                name: "Members");
         }
     }
 }

@@ -1,14 +1,14 @@
-﻿using AI.CRM.Domain.Customers.Exceptions;
+﻿using AI.CRM.Domain.Members.Exceptions;
 using AI.CRM.Domain.Orders;
 
-namespace AI.CRM.Domain.Customers
+namespace AI.CRM.Domain.Members
 {
     public sealed record FullName
     {
         public string Value { get; init; }
         public FullName(string fullName)
         {
-            if (string.IsNullOrWhiteSpace(fullName) || fullName.Length < CustomerConstants.Customer.FullNameMinLength || fullName.Length > CustomerConstants.Customer.FullNameMaxLength)
+            if (string.IsNullOrWhiteSpace(fullName) || fullName.Length < MemberConstants.Member.FullNameMinLength || fullName.Length > MemberConstants.Member.FullNameMaxLength)
             {
                 throw new InvalidFullNameDomainException(fullName);
             }

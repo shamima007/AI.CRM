@@ -1,4 +1,4 @@
-﻿namespace AI.CRM.Application.Customer.ChangeEmail
+﻿namespace AI.CRM.Application.Member.ChangeEmail
 {
-    public sealed record ChangeEmailCommand(Guid CustomerId, string NewEmail);
+    public sealed record ChangeEmailCommand(Guid MemberId, string NewEmail);
 }

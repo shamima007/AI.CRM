@@ -1,7 +1,8 @@
-﻿using AI.CRM.Domain.Customers.Exceptions;
+﻿
 using AI.CRM.Domain.Orders;
+using AI.CRM.Domain.Members.Exceptions;
 
-namespace AI.CRM.Domain.Customers
+namespace AI.CRM.Domain.Members
 {
     public sealed record Address
     {
@@ -13,9 +14,9 @@ namespace AI.CRM.Domain.Customers
 
         public Address(string street, string houseNumber, string flatNumber, string country, string postalCode)
         {
-            if (string.IsNullOrWhiteSpace(street) || street.Length > CustomerConstants.Customer.StreetMaxLength)
+            if (string.IsNullOrWhiteSpace(street) || street.Length > MemberConstants.Member.StreetMaxLength)
                 throw new InvalidAddressDomainException(nameof(street));
-            if (string.IsNullOrWhiteSpace(postalCode) || postalCode.Length > CustomerConstants.Customer.PostalCodeMaxLength)
+            if (string.IsNullOrWhiteSpace(postalCode) || postalCode.Length > MemberConstants.Member.PostalCodeMaxLength)
                 throw new InvalidAddressDomainException(nameof(postalCode));
 
             Street = street;

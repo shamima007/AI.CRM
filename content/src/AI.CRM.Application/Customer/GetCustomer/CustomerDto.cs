@@ -1,12 +1,12 @@
-﻿namespace AI.CRM.Application.Customer.Shared
+﻿namespace AI.CRM.Application.Member.Shared
 {
-    public sealed record CustomerDto(Guid CustomerId, string FullName, int Age, string Email);
+    public sealed record MemberDto(Guid MemberId, string FullName, int Age, string Email);
 
-    public static class CustomerMapper
+    public static class MemberMapper
     {
-        public static CustomerDto ToDto(this AI.CRM.Domain.Customers.Customer customer)
+        public static MemberDto ToDto(this AI.CRM.Domain.Members.Member Member)
         {
-            return new CustomerDto(customer.CustomerId.Value, customer.FullName.Value, customer.Age.Value, customer.Email.Value);
+            return new MemberDto(Member.MemberId.Value, Member.FullName.Value, Member.Age.Value, Member.Email.Value);
         }
     }
 }

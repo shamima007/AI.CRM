@@ -1,4 +1,4 @@
-﻿namespace AI.CRM.Application.Customer.CreateCustomer
+﻿namespace AI.CRM.Application.Member.CreateMember
 {
-    public sealed record CustomerCreatedIntegrationEvent(Guid CustomerId);
+    public sealed record MemberCreatedIntegrationEvent(Guid MemberId);
 }

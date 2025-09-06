@@ -2,7 +2,7 @@
 using AI.CRM.Application.Shared;
 using MassTransit;
 
-namespace AI.CRM.Application.Authentication.LoginCustomer
+namespace AI.CRM.Application.Authentication.LoginMember
 {
     public sealed class LoginUserCommandHandler : IConsumer<LoginUserCommand>
     {

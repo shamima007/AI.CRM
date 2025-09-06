@@ -1,4 +1,4 @@
-﻿using AI.CRM.Domain.Customers;
+﻿using AI.CRM.Domain.Members;
 using AI.CRM.Domain.Orders;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,7 +13,7 @@ namespace AI.CRM.Infrastructure.Persistance.MsSql
         }
 
         public DbSet<Order> Orders { get; set; }
-        public DbSet<Customer> Customers { get; set; }
+        public DbSet<Member> Members { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -25,6 +25,6 @@ namespace AI.CRM.Infrastructure.Persistance.MsSql
     public interface IAppDbContext
     {
         public DbSet<Order> Orders { get; set; }
-        public DbSet<Customer> Customers { get; set; }
+        public DbSet<Member> Members { get; set; }
     }
 }

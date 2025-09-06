@@ -16,7 +16,7 @@ namespace AI.CRM.Domain.Orders
             var anyOtherDiscountWasNotApplied = order.Discount is null;
             if (order.OrderItems.Any() && anyOtherDiscountWasNotApplied)
             {
-                var totalSpentMoneyInLast31Days = await _orderRepository.GetTotalSpentInLast31DaysAsync(order.CustomerId);
+                var totalSpentMoneyInLast31Days = await _orderRepository.GetTotalSpentInLast31DaysAsync(order.MemberId);
 
                 if (totalSpentMoneyInLast31Days > 1000)
                 {

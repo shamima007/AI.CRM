@@ -37,12 +37,12 @@ namespace AI.CRM.Infrastructure.Persistance.Configuration.Domain.Orders
             return order;
         }
 
-        public async Task<decimal> GetTotalSpentInLast31DaysAsync(Guid customerId, CancellationToken cancellationToken = default)
+        public async Task<decimal> GetTotalSpentInLast31DaysAsync(Guid MemberId, CancellationToken cancellationToken = default)
         {
             var oneMonthAgo = DateTime.UtcNow.AddMonths(-1);
 
             decimal totalAmount = await _appDbContext.Orders
-                .Where(order => order.OrderDate >= oneMonthAgo && (Guid)order.CustomerId == customerId)
+                .Where(order => order.OrderDate >= oneMonthAgo && (Guid)order.MemberId == MemberId)
                 .SelectMany(m => m.OrderItems)
                 .SumAsync(x => x.Price.Amount * x.Quantity, cancellationToken);
 

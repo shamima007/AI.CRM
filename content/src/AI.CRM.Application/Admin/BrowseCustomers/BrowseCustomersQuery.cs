@@ -1,6 +1,6 @@
 ﻿using AI.CRM.Application.Shared;
 
-namespace AI.CRM.Application.Order.BrowseCustomers
+namespace AI.CRM.Application.Order.BrowseMembers
 {
-    public sealed record BrowseCustomersQuery(PaginationParameters PaginationParameters);
+    public sealed record BrowseMembersQuery(PaginationParameters PaginationParameters);
 }

@@ -1,4 +1,4 @@
-﻿using AI.CRM.Application.Order.BrowseCustomers;
+﻿using AI.CRM.Application.Order.BrowseMembers;
 using MassTransit.Mediator;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +9,7 @@ namespace AI.CRM.WebApi.Controllers
     [ApiController]
     [Authorize(Policy = "AdminPolicy")]
     [Route("api/[controller]")]
-    [SwaggerTag("Admin operations (customer management)")]
+    [SwaggerTag("Admin operations (Member management)")]
     public class AdminController : ControllerBase
     {
         private readonly IMediator _mediator;
@@ -18,13 +18,13 @@ namespace AI.CRM.WebApi.Controllers
             => _mediator = mediator;
 
 
-        [HttpPost("browse-customers")]
-        [SwaggerOperation(Summary = "Browse customers")]
-        [ProducesResponseType(typeof(BrowseCustomersDto), StatusCodes.Status200OK)]
-        public async Task<IActionResult> BrowseCustomers([FromBody] BrowseCustomersQuery query)
+        [HttpPost("browse-Members")]
+        [SwaggerOperation(Summary = "Browse Members")]
+        [ProducesResponseType(typeof(BrowseMembersDto), StatusCodes.Status200OK)]
+        public async Task<IActionResult> BrowseMembers([FromBody] BrowseMembersQuery query)
         {
-            var client = _mediator.CreateRequestClient<BrowseCustomersQuery>();
-            var response = await client.GetResponse<BrowseCustomersDto>(query);
+            var client = _mediator.CreateRequestClient<BrowseMembersQuery>();
+            var response = await client.GetResponse<BrowseMembersDto>(query);
             return Ok(response.Message);
         }
     }

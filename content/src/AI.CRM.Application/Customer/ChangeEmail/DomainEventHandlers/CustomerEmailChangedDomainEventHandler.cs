@@ -1,19 +1,19 @@
-﻿using AI.CRM.Application.Customer.Shared;
+﻿using AI.CRM.Application.Member.Shared;
 using AI.CRM.Application.Shared;
-using AI.CRM.Domain.Customers.DomainEvents;
+using AI.CRM.Domain.Members.DomainEvents;
 using MassTransit;
 
-namespace AI.CRM.Application.Customer.ChangeEmail.DomainEventHandlers
+namespace AI.CRM.Application.Member.ChangeEmail.DomainEventHandlers
 {
-    public class CustomerEmailChangedDomainEventHandler : IConsumer<CustomerEmailChangedDomainEvent>
+    public class MemberEmailChangedDomainEventHandler : IConsumer<MemberEmailChangedDomainEvent>
     {
         private readonly ICacheService _cacheService;
 
-        public CustomerEmailChangedDomainEventHandler(ICacheService cacheService)
+        public MemberEmailChangedDomainEventHandler(ICacheService cacheService)
         {
             _cacheService = cacheService;
         }
-        public async Task Consume(ConsumeContext<CustomerEmailChangedDomainEvent> context)
+        public async Task Consume(ConsumeContext<MemberEmailChangedDomainEvent> context)
         {
             //Here, you could send an emails to old and new e-email addresses
             //informing about the correct change of the email address.
@@ -21,10 +21,10 @@ namespace AI.CRM.Application.Customer.ChangeEmail.DomainEventHandlers
             // You could also include other logic here that should be part 
             // of the eventual consistency pattern.
 
-            var customerDto = await _cacheService.GetAsync<CustomerDto>(CacheKeyBuilder.GetCustomerKey(context.Message.CustomerId), context.CancellationToken);
-            if (customerDto is { })
+            var MemberDto = await _cacheService.GetAsync<MemberDto>(CacheKeyBuilder.GetMemberKey(context.Message.MemberId), context.CancellationToken);
+            if (MemberDto is { })
             {
-                await _cacheService.RemoveAsync(CacheKeyBuilder.GetCustomerKey(context.Message.CustomerId), context.CancellationToken);
+                await _cacheService.RemoveAsync(CacheKeyBuilder.GetMemberKey(context.Message.MemberId), context.CancellationToken);
             }
         }
     }

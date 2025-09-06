@@ -1,4 +1,4 @@
-﻿using AI.CRM.Application.Customer.Shared;
+﻿using AI.CRM.Application.Member.Shared;
 using AI.CRM.Infrastructure.Exceptions;
 using AI.CRM.Infrastructure.Persistance.MsSql;
 using Microsoft.EntityFrameworkCore;
@@ -6,11 +6,11 @@ using Microsoft.EntityFrameworkCore;
 namespace AI.CRM.Infrastructure
 {
 
-    public class CustomerReadService : Application.Shared.ICustomerReadService
+    public class MemberReadService : Application.Shared.IMemberReadService
     {
         private readonly AppDbContext _dbContext;
 
-        public CustomerReadService(AppDbContext dbContext)
+        public MemberReadService(AppDbContext dbContext)
         {
             _dbContext = dbContext;
         }
@@ -22,20 +22,20 @@ namespace AI.CRM.Infrastructure
                 .AsNoTracking();
         }
 
-        public async Task<CustomerDto> GetCustomerById(Guid customerId, CancellationToken cancellationToken)
+        public async Task<MemberDto> GetMemberById(Guid MemberId, CancellationToken cancellationToken)
         {
-            var customer = await _dbContext.Customers
+            var Member = await _dbContext.Members
                 .TagWithCallSite()
                 .AsSplitQuery()
-                .Where(o => (Guid)o.CustomerId == customerId)
+                .Where(o => (Guid)o.MemberId == MemberId)
                 .FirstOrDefaultAsync(cancellationToken);
 
-            if (customer is null)
+            if (Member is null)
             {
-                throw new NotFoundException(customerId);
+                throw new NotFoundException(MemberId);
             }
 
-            return customer.ToDto();
+            return Member.ToDto();
         }
 
     }

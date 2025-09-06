@@ -1,4 +1,4 @@
-﻿namespace AI.CRM.Application.Customer.GetCustomer
+﻿namespace AI.CRM.Application.Member.GetMember
 {
-    public sealed record GetCustomerQuery(Guid CustomerId);
+    public sealed record GetMemberQuery(Guid MemberId);
 }

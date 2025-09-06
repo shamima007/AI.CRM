@@ -1,7 +1,7 @@
-﻿using AI.CRM.Domain.Customers.Exceptions;
+﻿using AI.CRM.Domain.Members.Exceptions;
 using System.Text.RegularExpressions;
 
-namespace AI.CRM.Domain.Customers
+namespace AI.CRM.Domain.Members
 {
     public sealed record Email
     {

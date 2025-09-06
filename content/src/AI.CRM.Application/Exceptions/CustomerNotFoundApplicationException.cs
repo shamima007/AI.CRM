@@ -1,9 +1,9 @@
 ﻿namespace AI.CRM.Application.Exceptions
 {
-    public class CustomerNotFoundApplicationException : ApplicationException
+    public class MemberNotFoundApplicationException : ApplicationException
     {
-        public CustomerNotFoundApplicationException(Guid id)
-            : base($"Customer of id: '{id}' has not been found")
+        public MemberNotFoundApplicationException(Guid id)
+            : base($"Member of id: '{id}' has not been found")
         {
         }
     }

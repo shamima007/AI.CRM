@@ -1,4 +1,4 @@
-﻿namespace AI.CRM.Application.Customer.CreateCustomer
+﻿namespace AI.CRM.Application.Member.CreateMember
 {
-    public sealed record CreateCustomerCommandResponse(Guid Id);
+    public sealed record CreateMemberCommandResponse(Guid Id);
 }

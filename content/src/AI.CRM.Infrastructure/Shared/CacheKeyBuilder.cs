@@ -2,6 +2,6 @@
 {
     public static class CacheKeyBuilder
     {
-        public static string GetCustomerKey(Guid customerId) => $"customer:{customerId}";
+        public static string GetMemberKey(Guid MemberId) => $"Member:{MemberId}";
     }
 }

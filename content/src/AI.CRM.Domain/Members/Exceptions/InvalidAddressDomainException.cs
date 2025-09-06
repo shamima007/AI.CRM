@@ -1,4 +1,4 @@
-﻿namespace AI.CRM.Domain.Customers.Exceptions
+﻿namespace AI.CRM.Domain.Members.Exceptions
 {
     public class InvalidAddressDomainException : DomainException
     {

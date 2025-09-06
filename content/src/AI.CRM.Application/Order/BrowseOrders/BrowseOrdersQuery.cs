@@ -2,5 +2,5 @@
 
 namespace AI.CRM.Application.Order.BrowseOrders
 {
-    public sealed record BrowseOrdersQuery(Guid CustomerId, PaginationParameters PaginationParameters);
+    public sealed record BrowseOrdersQuery(Guid MemberId, PaginationParameters PaginationParameters);
 }

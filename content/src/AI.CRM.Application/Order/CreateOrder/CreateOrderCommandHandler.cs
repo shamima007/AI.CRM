@@ -1,5 +1,5 @@
 ﻿using AI.CRM.Domain;
-using AI.CRM.Domain.Customers;
+using AI.CRM.Domain.Members;
 using AI.CRM.Domain.Orders;
 using MassTransit;
 using Microsoft.Extensions.Logging;
@@ -29,10 +29,10 @@ namespace AI.CRM.Application.Order.CreateOrder
 
         public async Task Consume(ConsumeContext<CreateOrderCommand> command)
         {
-            var orderTotalLast31Days = await _orderRepository.GetTotalSpentInLast31DaysAsync(command.Message.CustomerId, command.CancellationToken);
+            var orderTotalLast31Days = await _orderRepository.GetTotalSpentInLast31DaysAsync(command.Message.MemberId, command.CancellationToken);
 
             var order = Domain.Orders.Order.Create(
-                new CustomerId(command.Message.CustomerId),
+                new MemberId(command.Message.MemberId),
                 new ShippingAddress(command.Message.Street, command.Message.PostalCode),
                 _dateTimeProvider.UtcNow);
 

@@ -1,4 +1,4 @@
-﻿using AI.CRM.Application.Customer.CreateCustomer;
+﻿using AI.CRM.Application.Member.CreateMember;
 using AI.CRM.Domain;
 using AI.CRM.Infrastructure.Filters.MassTransit;
 using AI.CRM.Infrastructure.Settings;
@@ -31,7 +31,7 @@ namespace AI.CRM.Infrastructure.Installers
                     cfg.UseConsumeFilter(typeof(HtmlSanitizerFilter<>), context, x => x.Include(type => !type.HasInterface<IDomainEvent>()));
 
 
-                    //cfg.UseConsumeFilter<GetCustomerQueryCacheFilter>(context);
+                    //cfg.UseConsumeFilter<GetMemberQueryCacheFilter>(context);
 
 
                     //cfg.UseMessageRetry(x => x.Interval(3, TimeSpan.FromSeconds(15))); //causes long response to HTTP requests
@@ -41,7 +41,7 @@ namespace AI.CRM.Infrastructure.Installers
             builder.Services.AddMassTransit(x =>
             {
                 //below Consumers for RabbitMq
-                x.AddConsumer<CustomerCreatedIntegrationEventHandler>();
+                x.AddConsumer<MemberCreatedIntegrationEventHandler>();
 
                 x.SetKebabCaseEndpointNameFormatter();
 
@@ -56,7 +56,7 @@ namespace AI.CRM.Infrastructure.Installers
 
         private static void AddMediatorConsumersFromAssembly(IMediatorRegistrationConfigurator cfg)
         {
-            cfg.AddConsumers(typeof(CreateCustomerCommandHandler).Assembly);
+            cfg.AddConsumers(typeof(CreateMemberCommandHandler).Assembly);
         }
     }
 

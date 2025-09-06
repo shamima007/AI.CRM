@@ -25,8 +25,8 @@ namespace AI.CRM.Infrastructure.Shared
             {
                 return default(T?);
             }
-            var customerDto = JsonConvert.DeserializeObject<T>(cachedValue);
-            return customerDto;
+            var MemberDto = JsonConvert.DeserializeObject<T>(cachedValue);
+            return MemberDto;
         }
 
         public async Task SetAsync<T>(string key, T value, int expirationTimeSeconds = default, CancellationToken cancellationToken = default)
